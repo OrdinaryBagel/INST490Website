@@ -12,16 +12,21 @@
 <head>
 </head>
 <body>
-<div class = "zipdiv">
-      <h1>Enter Your Zipcode To Find your Senator</h1>
+   <div class="site-banner"></div>
+<h1 id = "title">Congressional Data Directory</h1>
+<div class="yellow-divider"></div>
+   <div class = "zipdiv">
+      <h2>Enter Your ZIP Code To Find Your House Representative</h2>
       <form action="<?php echo esc_url(home_url('/')); ?>" method="get">
     <input type="text" name="ncapa_zip" maxlength="5"
            inputmode="numeric" pattern="\d{5}" required>
     <button type="submit">Find</button>
 </form>
    </div>
-<h1 id="zipHeading"></h1>
+<div id = "bottom">
+<h2 id="zipHeading"></h2>
 <div id="zipResults"></div>
+</div>
 </body>
 </html>
 

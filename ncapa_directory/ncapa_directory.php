@@ -109,6 +109,17 @@ add_action('rest_api_init', function() {
     'callback'            => 'ncapa_get_zip',
     'permission_callback' => '__return_true',
     ]);
+    register_rest_route('ncapa/v1', '/members/(?P<member_id>\d+)/committees', [
+    'methods'             => 'GET',
+    'callback'            => 'ncapa_get_member_committees',
+    'permission_callback' => '__return_true',
+]);
+
+register_rest_route('ncapa/v1', '/states/(?P<state_code>[A-Za-z]{2})/committees', [
+    'methods'             => 'GET',
+    'callback'            => 'ncapa_get_state_committees',
+    'permission_callback' => '__return_true',
+]);
 });
 
 function ncapa_get_all_states(WP_REST_Request $request) {
@@ -160,7 +171,7 @@ function ncapa_get_zip(WP_REST_Request $request){
     }
     $members = $db->get_results(
         $db->prepare(
-            "SELECT z.zip, m.first_name, m.last_name, m.bioguide_id, m.website, m.phone, m.office, s.state_code, z.district 
+            "SELECT z.zip, m.first_name, m.last_name, m.bioguide_id, m.website, m.phone, m.office, s.state_code, z.district, m.member_id
             FROM members m
             LEFT JOIN states s
                 ON m.state_id = s.state_id
@@ -186,6 +197,74 @@ function ncapa_get_zip(WP_REST_Request $request){
     // returns as json object 
     return new WP_REST_Response([
         'members' => $members
+    ], 200);
+}
+function ncapa_get_member_committees(WP_REST_Request $request){
+    $member_id = (int) $request['member_id'];
+    $db = new wpdb(
+        NCAPA_DB_USER,
+        NCAPA_DB_PASSWORD,
+        NCAPA_DB_NAME,
+        NCAPA_DB_HOST
+    );
+    if (!$db->ready) {
+    return new WP_Error('db_error', 'Unable to connect to db', ['status' => 500]);
+    }
+    $committees = $db->get_results(
+        $db->prepare(
+            "SELECT a.committee_id, c.committee_code
+             FROM member_committee_assignments a
+             JOIN committees c ON c.committee_id = a.committee_id
+             WHERE a.member_id = %d
+             ORDER BY c.committee_code",
+            $member_id
+        ),
+        ARRAY_A
+    );
+
+    if ($db->last_error) {
+        return new WP_Error('database_error', 'Unable to retrieve committees', ['status' => 500]);
+    }
+
+    return new WP_REST_Response([
+        'member_id'  => $member_id,
+        'committees' => $committees ?: [],
+    ], 200);
+}
+
+function ncapa_get_state_committees(WP_REST_Request $request){
+    $state_code = strtoupper($request['state_code']);
+    $db = new wpdb(
+        NCAPA_DB_USER,
+        NCAPA_DB_PASSWORD,
+        NCAPA_DB_NAME,
+        NCAPA_DB_HOST
+    );
+    if (!$db->ready) {
+    return new WP_Error('db_error', 'Unable to connect to db', ['status' => 500]);
+    }
+   $rows = $db->get_results(
+        $db->prepare(
+            "SELECT m.member_id, m.first_name, m.last_name,
+                    a.committee_id, c.committee_code
+             FROM members m
+             JOIN states s ON s.state_id = m.state_id
+             JOIN member_committee_assignments a ON a.member_id = m.member_id
+             JOIN committees c ON c.committee_id = a.committee_id
+             WHERE s.state_code = %s
+             ORDER BY m.last_name, c.committee_code",
+            $state_code
+        ),
+        ARRAY_A
+    );
+
+    if ($db->last_error) {
+        return new WP_Error('database_error', 'Unable to retrieve committees', ['status' => 500]);
+    }
+
+    return new WP_REST_Response([
+        'state_code' => $state_code,
+        'committees' => $rows ?: [],
     ], 200);
 }
 function ncapa_get_population(WP_REST_Request $request) {

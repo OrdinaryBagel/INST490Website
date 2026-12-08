@@ -12,18 +12,22 @@
 <head>
 </head>
 <body>
+   <div class="site-banner"></div>
+<h1 id = "title">Congressional Data Directory</h1>
+<div class="yellow-divider"></div>
    <div class = "zipdiv">
-      <h1>Enter Your Zipcode To Find your Senator</h1>
+      <h2>Enter Your ZIP Code To Find Your House Representative</h2>
       <form action="<?php echo esc_url(home_url('/')); ?>" method="get">
     <input type="text" name="ncapa_zip" maxlength="5"
            inputmode="numeric" pattern="\d{5}" required>
     <button type="submit">Find</button>
 </form>
    </div>
+   <div class = 'top'>
       <div class = "splitPage" id = "splitPage">
          <div class = "half left">
-            <H1>Find Your Congressmen</H1>
-            <small>Click on a State to see the Senators, House Represenatives, and Population</small>
+            <H2>Find Your Congressmen</H2>
+            <small>Click on a State to see the Senators, House Representatives, and Population</small>
             <div id="map-container">
     <svg
    xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -761,14 +765,17 @@ class = "state"
             </div>
          </div>
          <div class = "half right">
-            <button onclick="collapse()">Back</button>
+            <button id='back' onclick="collapse()">Back</button>
+            <button id='expand' onclick="expand()">Expand List</button>
             <H1 id = "Stateabv">STATENAME</H1>
             <div id="viewTabs" role="tablist">
                <button class="tab-btn active" role="tab" id = "senbutton" data-view="senators" aria-selected="true" onclick="renderSenateMembers(ncapaState.members)">Senators</button>
                <button class="tab-btn" role="tab" id = "housebutton"  data-view="house" aria-selected="false" onclick="renderHouseMembers(ncapaState.members)">House</button>
-               <button class="tab-btn" role="tab" id = "popbutton" data-view="population" aria-selected="false" onclick="renderPop(ncapaState.currentState)">Population</button>
             </div>
             <div id="memberList"></div>
+         </div>
+   </div>
+         <div class = "below">
          </div>
       </div>
 </body>

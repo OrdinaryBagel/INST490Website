@@ -1,3 +1,48 @@
+#title{
+    font-family: "Open Sans", Arial, sans-serif;
+    color: #195881;
+    text-align: center;
+    margin: 1rem 0 0;
+    flex-shrink: 0;
+    font-weight:bold
+}
+html{
+    overflow-x: hidden;
+}
+body {
+    margin: 0 auto;
+    width:96%;
+    height: 100%;
+    align-self: center;  
+}
+.site-banner {
+    background: #195881;
+    width: 100vw;
+    height: 100px;         
+    flex-shrink: 0;    
+    margin-left: calc(50% - 50vw);    
+}
+#bottom{
+    background: #F4F4F4;
+    margin: 1rem 0 1rem;
+}
+body {
+    display: flex;
+    flex-direction: column;
+}
+.zipdiv{
+    background: white;
+    margin: 0 0 1.5rem;
+    flex-shrink: 0;
+}
+.yellow-divider {
+    height: 1px;
+    width: 80%;
+    margin: 1.5rem auto;
+    background: #FFC72C;   
+    flex-shrink: 0; 
+    align-self: center;      
+}
 #memberList {
     flex: 1;                       /* fill the remaining height */
     min-height: 0;                 /* required so the flex child can scroll */

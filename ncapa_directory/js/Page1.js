@@ -1,7 +1,9 @@
 const ncapaState = {
     currentState: null,
     members: [],
+    committees: [],
 };
+let expanded = false;
 
 const PLACEHOLDER_IMG =
     "data:image/svg+xml;utf8," +
@@ -27,16 +29,20 @@ async function showStateSenators(stateAbv) {
     const splitPage = document.getElementById("splitPage");
     const heading = document.getElementById("Stateabv");
     ncapaState.currentState = stateAbv;
-    splitPage.classList.add("split");
+    if (!expanded) splitPage.classList.add("split");
 
     try {
         document.getElementById("memberList").textContent = "Loading...";
         const res = await fetch(`${NCAPA.restUrl}states/${stateAbv}`);
         if (!res.ok) throw new Error("Request failed");
         const data = await res.json();
+        const comRes = await fetch(`${NCAPA.restUrl}states/${stateAbv}/committees`);
+        ncapaState.committees = comRes.ok ? (await comRes.json()).committees : [];
         heading.textContent = data.state.name;
         ncapaState.members = data.members;
         renderSenateMembers(data.members);
+        if (expanded) expand();
+        else showTopPopulation();
     } catch (err) {
         console.error(err);
     }
@@ -45,12 +51,12 @@ async function showStateSenators(stateAbv) {
 function collapse(){
     const splitPage = document.getElementById("splitPage");
     splitPage.classList.remove("split");
+    document.getElementById("topPop")?.remove();
 }
 
 
-function renderHouseMembers(allMembers) {
-    setActiveTab("house");
-    const list = document.getElementById("memberList");
+function renderHouseMembers(allMembers, list = document.getElementById("memberList")) {
+    if (list.id === "memberList") setActiveTab("house");
     list.replaceChildren();   // clear previous state's results
     const members = allMembers.filter(
         m => (m.chamber || "").toLowerCase() === "house"
@@ -108,14 +114,13 @@ function renderHouseMembers(allMembers) {
             p.appendChild(a);
             card.appendChild(p);
         }
-
+        card.appendChild(createCommitteeDropdown(m.member_id));
         list.appendChild(card);
     });
 }
 
-function renderSenateMembers(allMembers) {
-    setActiveTab("senators");
-    const list = document.getElementById("memberList");
+function renderSenateMembers(allMembers, list = document.getElementById("memberList")) {
+    if (list.id === "memberList") setActiveTab("senators");
     list.replaceChildren();   // clear previous state's results
     const members = allMembers.filter(
         m => (m.chamber || "").toLowerCase() === "senate"
@@ -165,14 +170,27 @@ function renderSenateMembers(allMembers) {
             p.appendChild(a);
             card.appendChild(p);
         }
-
+        card.appendChild(createCommitteeDropdown(m.member_id));
         list.appendChild(card);
     });
 }
 
-async function renderPop(code) {
-    setActiveTab("population");
-    const list = document.getElementById("memberList");
+function showTopPopulation() {
+    document.getElementById("topPop")?.remove();
+
+    const topPop = document.createElement("div");
+    topPop.id = "topPop";
+    const title = document.createElement("h2");
+    title.textContent = `${document.getElementById("Stateabv").textContent} Population`;
+    const grid = document.createElement("div");
+    grid.className = "full-grid";
+    topPop.append(title, grid);
+
+    document.getElementById("splitPage").before(topPop);
+    renderPop(ncapaState.currentState, grid);
+}
+
+async function renderPop(code, list) {
     list.textContent = "Loading...";
     try {
         const res = await fetch(`${NCAPA.restUrl}states/${code}/population`);
@@ -188,12 +206,7 @@ async function renderPop(code) {
             const card = document.createElement("div");
             card.className = "member-card";
             const totalpop = document.createElement("h3");
-            if(r.population_percentage !== null){
-            totalpop.textContent = `${r.demographic_group}: ${r.population_count} - ${r.population_percentage}%`;
-            }
-            else{
-            totalpop.textContent = `${r.demographic_group}: ${r.population_count}`
-            }
+            totalpop.textContent = `${r.demographic_group}: ${r.population_count}`;
             card.appendChild(totalpop);
 
             const source = document.createElement("p");
@@ -213,4 +226,63 @@ function setActiveTab(view) {
         btn.classList.toggle("active", isActive);
         btn.setAttribute("aria-selected", String(isActive));
     });
+}
+
+function createCommitteeDropdown(memberId) {
+    const dropdown = document.createElement("details");
+    dropdown.className = "committee-dropdown";
+    const summary = document.createElement("summary");
+    summary.textContent = "Committees";
+    dropdown.appendChild(summary);
+
+    const committees = ncapaState.committees.filter(c => c.member_id == memberId);
+    const list = document.createElement("div");
+    list.className = "committee-list";
+    committees.forEach(c => {
+        const tag = document.createElement("span");
+        tag.textContent = c.committee_code;
+        list.appendChild(tag);
+    });
+    dropdown.appendChild(list);
+    if (!committees.length) {
+        dropdown.append("No committees found.");
+    }
+    return dropdown;
+}
+
+function expand(){
+    collapse();
+    document.getElementById("fullList")?.remove();
+    expanded = true;
+    const fullList = document.createElement("div");
+    fullList.id = "fullList";
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.id = "collapseList";
+    closeBtn.textContent = "Collapse List";
+    closeBtn.addEventListener("click", () => {
+        fullList.remove();
+        document.getElementById("splitPage").scrollIntoView({ behavior: "smooth" });
+        expanded = false;
+    });
+    fullList.appendChild(closeBtn);
+    const title = document.createElement("h2");
+    title.textContent = document.getElementById("Stateabv").textContent;
+    fullList.appendChild(title);
+
+    function addSection(label) {
+        const heading = document.createElement("h3");
+        heading.textContent = label;
+        const grid = document.createElement("div");
+        grid.className = "full-grid";
+        fullList.append(heading, grid);
+        return grid;
+    }
+
+    renderPop(ncapaState.currentState, addSection("Population"));
+    renderSenateMembers(ncapaState.members, addSection("Senators"));
+    renderHouseMembers(ncapaState.members, addSection("House"));
+
+    document.getElementById("splitPage").after(fullList);
+    fullList.scrollIntoView({ behavior: "smooth" });
 }
