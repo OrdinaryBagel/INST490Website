@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NCAPA | Representative Profile</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="representative.css">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="navbar-container">
+
+            <div class="logo">
+                <img src="assets/images/ncapa-logo.png" 
+                alt="NCAPA Logo" 
+                class="ncapa-logo">
+
+                <p> Community & Representation Directory </p>
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Enter ZIP code">
+                <button>Search ZIP</button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Main Page Content -->
+    <main class="page-container">
+
+        <!-- Back Navigation -->
+        <a href="#" class="back-link">
+            ← Back to representatives
+        </a>
+
+
+        <!-- Representative Profile -->
+        <section class="profile-card">
+
+            <div class="profile-photo">
+                <span>PHOTO</span>
+            </div>
+
+            <div class="profile-info">
+
+                <p class="eyebrow">REPRESENTATIVE PROFILE</p>
+
+                <h2 id="representative-name">
+                    Representative Name
+                </h2>
+
+                <p id="representative-position">
+                    U.S. House of Representatives · State District
+                </p>
+
+                <p id="representative-party">
+                    Political Party
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Main Information Layout -->
+        <div class="content-grid">
+
+            <!-- LEFT COLUMN -->
+            <div class="left-column">
+
+                <!-- AAPI Demographics -->
+                <section class="card demographics-card">
+
+                    <p class="eyebrow">COMMUNITY SNAPSHOT</p>
+
+                    <h3>AAPI Population Statistics</h3>
+
+                    <div class="population-number" id="aapi-population">
+                        XXX,XXX
+                    </div>
+
+                    <p class="description">
+                        Asian American, Native Hawaiian, and
+                        Pacific Islander population reported
+                        for this congressional district.
+                    </p>
+
+                    <div class="population-bar-section">
+
+                        <div class="bar-label">
+                            <span>Share of total district population</span>
+                            <strong id="aapi-percentage">XX%</strong>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div
+                                class="progress-fill"
+                                id="aapi-progress">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-row">
+                        <span>Total district population</span>
+                        <strong id="total-population">XXX,XXX</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>AAPI population share</span>
+                        <strong id="aapi-share">XX%</strong>
+                    </div>
+
+                    <div class="data-note">
+                        Data source: American Community Survey
+                    </div>
+
+                </section>
+
+
+                <!-- Congressional District Map -->
+                <section class="card map-card">
+
+                    <h3>District Map</h3>
+
+                    <div id="district-map">
+                        <p>Congressional district map will appear here.</p>
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RIGHT COLUMN -->
+            <div class="right-column">
+
+                <!-- Contact Information -->
+                <section class="card contact-card">
+
+                    <h3>Contact Information</h3>
+
+                    <div class="contact-item">
+                        <h4>OFFICIAL WEBSITE</h4>
+                        <p id="representative-website">
+                            Website information
+                        </p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>OFFICE ADDRESS</h4>
+                        <p id="representative-address">
+                            Office address
+                        </p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>PHONE</h4>
+                        <p id="representative-phone">
+                            Phone number
+                        </p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h4>EMAIL / CONTACT FORM</h4>
+                        <p id="representative-contact">
+                            Contact information
+                        </p>
+                    </div>
+
+                </section>
+
+
+                <!-- Area Represented -->
+                <section class="card area-card">
+
+                    <h3>Area Represented</h3>
+
+                    <h4 id="district-name">
+                        Congressional District
+                    </h4>
+
+                    <p>
+                        Geographic area represented by this member.
+                    </p>
+
+                    <h4>Counties</h4>
+
+                    <ul id="county-list">
+                        <li>County information will appear here.</li>
+                    </ul>
+
+                    <button class="representatives-button">
+                        View all representatives
+                    </button>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="representative.js"></script>  
+
+</body>
+</html>
