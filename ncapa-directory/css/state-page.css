@@ -1,0 +1,545 @@
+/* NCAPA state page, scoped to avoid overriding the existing WordPress theme. */
+.ncapa-state {
+    --navy: #082b50;
+    --blue: #005eb8;
+    --pale: #e8f1fc;
+    --ink: #142b47;
+    --muted: #4c6076;
+    --line: #d6e2ef;
+    background: #f5f7fa;
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ncapa-state *,
+.ncapa-state *::before,
+.ncapa-state *::after {
+    box-sizing: border-box;
+}
+
+.ncapa-state [hidden] {
+    display: none !important;
+}
+
+.ncapa-state .ncapa-shell {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 48px);
+}
+
+.ncapa-state .state-header {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(115deg, #082b50 15%, #113d66 75%, #225681);
+    color: #fff;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.ncapa-state .state-hero-art {
+    position: absolute;
+    right: clamp(-110px, 2vw, 38px);
+    bottom: 0;
+    height: 100%;
+    width: auto;
+    max-width: 55%;
+    color: #afcfe9;
+    opacity: .21;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.ncapa-state .hero-inner {
+    padding-top: 26px;
+}
+
+.ncapa-state .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ncapa-state .back-link {
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+.ncapa-state .back-link:hover {
+    text-decoration: underline;
+}
+
+.ncapa-state .state-switcher {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.ncapa-state .state-switcher label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ncapa-state .state-switcher select {
+    color: var(--navy);
+    background: #fff;
+    padding: 9px 12px;
+    min-width: 160px;
+    max-width: 230px;
+    border: 1px solid #a7c0d9;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.ncapa-state .hero-title {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.ncapa-state .state-code-badge {
+    display: grid;
+    place-items: center;
+    flex: 0 0 82px;
+    height: 70px;
+    color: #fff;
+    border: 1px solid #93b5d6;
+    border-radius: 10px;
+    background: #ffffff14;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: .06em;
+}
+
+.ncapa-state .hero-eyebrow {
+    margin: 0 0 5px;
+    color: #c5ddf5;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .12em;
+}
+
+.ncapa-state .state-header h1 {
+    font: 750 clamp(34px, 5vw, 58px)/1.08 system-ui, sans-serif;
+    letter-spacing: -.035em;
+    color: #fff;
+    margin: 0 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.ncapa-state .hero-subtitle {
+    margin: 0;
+    font-size: clamp(14px, 1.8vw, 18px);
+    color: #e8f1fc;
+}
+
+.ncapa-state .state-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 5px;
+    width: fit-content;
+    max-width: 100%;
+    background: #ffffff14;
+    border: 1px solid #ffffff42;
+    border-radius: 9px 9px 0 0;
+}
+
+.ncapa-state .state-tabs a {
+    color: #fff;
+    padding: 10px clamp(10px, 2.3vw, 28px);
+    font-weight: 650;
+    font-size: 14px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.ncapa-state .state-tabs a:hover {
+    background: #ffffff24;
+}
+
+.ncapa-state .state-tabs a.is-active {
+    background: #e8f1fc;
+    color: var(--navy);
+}
+
+.ncapa-state .state-content {
+    padding-top: 30px;
+    padding-bottom: 40px;
+}
+
+.ncapa-state section {
+    margin: 0 0 30px;
+    padding: 0;
+    scroll-margin-top: 100px;
+}
+
+.ncapa-state .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 14px;
+}
+
+.ncapa-state .section-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    background: var(--pale);
+    color: var(--blue);
+    border-radius: 8px;
+}
+
+.ncapa-state .section-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ncapa-state .section-heading h2 {
+    font: 720 clamp(20px, 2.5vw, 27px)/1.25 system-ui, sans-serif;
+    color: var(--navy);
+    letter-spacing: -.02em;
+    margin: 0;
+}
+
+.ncapa-state .section-count {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 13px;
+    background: #e9eef5;
+    border-radius: 20px;
+    padding: 3px 10px;
+}
+
+.ncapa-state .demographic-panel {
+    padding: 17px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: 0 2px 8px #082b5009;
+}
+
+.ncapa-state .demographic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.ncapa-state .demographic-card {
+    background: var(--pale);
+    border-radius: 9px;
+    padding: 19px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 145px;
+}
+
+.ncapa-state .metric-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #d4e5f8;
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.ncapa-state .metric-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.ncapa-state .demographic-card h3 {
+    color: var(--ink);
+    font: 650 14px/1.35 system-ui, sans-serif;
+    margin: 0;
+}
+
+.ncapa-state .metric-value {
+    color: var(--navy);
+    font: 780 clamp(26px, 3vw, 37px)/1.12 system-ui, sans-serif;
+    letter-spacing: -.025em;
+    margin: auto 0 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.ncapa-state .demographics-source {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 12px 14px;
+    color: #224c76;
+    background: #eaf3fc;
+    border-radius: 7px;
+    font-size: 13px;
+    margin: 13px 0 0;
+}
+
+.ncapa-state .demographics-source>span:first-child {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ncapa-state .house-heading {
+    margin-top: 30px;
+}
+
+.ncapa-state .member-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.ncapa-state .senator-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ncapa-state .house-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.ncapa-state .member-card {
+    min-width: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 16px;
+    box-shadow: 0 2px 8px #082b5008;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.ncapa-state .member-card:hover {
+    border-color: #94b8df;
+    box-shadow: 0 3px 12px #082b5012;
+}
+
+.ncapa-state .member-photo-wrap {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 90px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: #607c98;
+    background: #edf2f7;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.ncapa-state .senator-grid .member-photo-wrap {
+    flex-basis: 92px;
+    width: 92px;
+    height: 112px;
+}
+
+.ncapa-state .member-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    margin: 0;
+    border-radius: 0;
+}
+
+.ncapa-state .photo-fallback {
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.ncapa-state .member-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.ncapa-state .member-role {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .035em;
+    margin: 0 0 3px;
+}
+
+.ncapa-state .member-info h3 {
+    font: 720 17px/1.3 system-ui, sans-serif;
+    color: var(--navy);
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+}
+
+.ncapa-state .member-party {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.ncapa-state .member-term {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0 0 9px;
+}
+
+.ncapa-state .member-links {
+    display: flex;
+    gap: 7px 13px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ncapa-state .member-links a,
+.ncapa-state .bottom-back {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.ncapa-state .member-links a:hover,
+.ncapa-state .bottom-back:hover {
+    text-decoration: underline;
+}
+
+.ncapa-state .state-status,
+.ncapa-state .empty-message {
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+}
+
+.ncapa-state .empty-message {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.ncapa-state .state-status.is-error {
+    color: #8a3029;
+    border-color: #e6b7b2;
+    background: #fff7f6;
+}
+
+.ncapa-state a:focus-visible,
+.ncapa-state select:focus-visible {
+    outline: 3px solid #1675c8;
+    outline-offset: 4px;
+}
+
+.ncapa-state .state-header a:focus-visible,
+.ncapa-state .state-header select:focus-visible {
+    outline-color: #fff;
+}
+
+.ncapa-state .state-code-badge {
+    flex-basis: 110px;
+    height: 78px;
+    border: none;
+    background: transparent;
+}
+
+.ncapa-state .state-flag {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+@media (max-width: 650px) {
+    .ncapa-state .state-code-badge {
+        flex-basis: 65px;
+        height: 48px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .ncapa-state .house-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .ncapa-state .hero-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .ncapa-state .state-switcher {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .ncapa-state .hero-title {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .ncapa-state .state-code-badge {
+        flex-basis: 54px;
+        height: 54px;
+        font-size: 20px;
+    }
+
+    .ncapa-state .state-tabs {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .ncapa-state .state-tabs a {
+        padding: 9px 8px;
+        font-size: 12px;
+    }
+
+    .ncapa-state .state-hero-art {
+        opacity: .12;
+        max-width: 80%;
+    }
+
+    .ncapa-state .demographic-grid,
+    .ncapa-state .senator-grid,
+    .ncapa-state .house-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ncapa-state .demographic-card {
+        min-height: 0;
+        padding: 15px;
+    }
+
+    .ncapa-state .demographic-panel {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ncapa-state * {
+        transition: none !important;
+    }
+}
