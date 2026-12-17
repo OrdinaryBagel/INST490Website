@@ -16,6 +16,7 @@ const PLACEHOLDER_IMG =
     );
 
 document.addEventListener("DOMContentLoaded", () => {
+    loadCommitteeOptions();
     const states = document.querySelectorAll(".state");
     states.forEach(state => {
         state.addEventListener("click", () => {
@@ -78,7 +79,7 @@ function renderHouseMembers(allMembers, list = document.getElementById("memberLi
     members.forEach(m => {
         const card = document.createElement("div");
         card.className = "member-card";
-
+        card.classList.add(partyClass(m.party));
         const img = document.createElement("img");
         img.className = "member-photo";
         img.alt = `${m.first_name} ${m.last_name}`;
@@ -134,7 +135,7 @@ function renderSenateMembers(allMembers, list = document.getElementById("memberL
     members.forEach(m => {
         const card = document.createElement("div");
         card.className = "member-card";
-
+        card.classList.add(partyClass(m.party));
         const img = document.createElement("img");
         img.className = "member-photo";
         img.alt = `${m.first_name} ${m.last_name}`;
@@ -239,8 +240,10 @@ function createCommitteeDropdown(memberId) {
     const list = document.createElement("div");
     list.className = "committee-list";
     committees.forEach(c => {
-        const tag = document.createElement("span");
-        tag.textContent = c.committee_code;
+        const tag = document.createElement("a");
+        tag.href = `${location.pathname}?ncapa_committee=${encodeURIComponent(c.committee_code)}`;
+        tag.textContent = committeeName(c.committee_code);
+        tag.title = `View members of ${c.committee_code}`;
         list.appendChild(tag);
     });
     dropdown.appendChild(list);
@@ -285,4 +288,29 @@ function expand(){
 
     document.getElementById("splitPage").after(fullList);
     fullList.scrollIntoView({ behavior: "smooth" });
+}
+
+async function loadCommitteeOptions() {
+    const list = document.getElementById("committeeOptions");
+    if (!list) return;
+    try {
+        const res = await fetch(`${NCAPA.restUrl}committees`);
+        if (!res.ok) return;
+        const data = await res.json();
+        data.committees.forEach(c => {
+            const opt = document.createElement("option");
+            opt.value = c.committee_code;
+            opt.label = committeeName(c.committee_code);
+            list.appendChild(opt);
+        });
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+function partyClass(party) {
+    const p = (party || "").trim().toLowerCase();
+    if (p.startsWith("republican") || p === "r") return "party-rep";
+    if (p.startsWith("democrat") || p === "d") return "party-dem";
+    return "party-other";   // independent, missing, anything else
 }

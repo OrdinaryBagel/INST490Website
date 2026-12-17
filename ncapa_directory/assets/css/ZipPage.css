@@ -53,14 +53,23 @@ body {
 }
 
 .member-card {
-    background:  #195881;
+    background: white;
+    color: black;
     border-radius: 8px;
     padding: 0.75rem 1rem;
     margin-bottom: 0.75rem;
     font-family: Lucida;
     overflow-wrap: anywhere;
-    color:white;
 }
+
+.member-card:hover {
+    background: lightblue;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.member-card.party-rep   { border: 3px solid #F13E4B; }
+.member-card.party-dem   { border: 3px solid #195881; }
+.member-card.party-other { border: 3px solid #9a9aa8; }
 
 .member-photo {
     width: 64px;
@@ -79,4 +88,70 @@ body {
 .member-card p {
     margin: 0.15rem 0;
     font-size: 0.9rem;
+}
+
+#fullList {
+    flex-shrink: 0;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #F4F4F4;
+    border-top: 4px solid #FFC72C;
+    font-family: "Open Sans", Arial, sans-serif;
+    text-align: center;
+}
+
+#fullList h2 {
+    color: #195881;
+    font-size: 2.5rem;
+}
+
+.full-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+#fullList .member-card {
+    width: 230px;
+    background: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+}
+
+#fullList .member-card:hover {
+    background: lightblue;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.committee-dropdown {
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    background: white;
+    color: #195881;
+    border: 2px solid #195881;
+    border-radius: 6px;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 0.85rem;
+}
+
+.committee-dropdown summary {
+    cursor: pointer;
+    color: #195881;
+    font-weight: 600;
+}
+
+.committee-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.4rem;
+}
+
+.committee-list a {
+    padding: 0.15rem 0.5rem;
+    border-radius: 8px;
+    background: #195881;
+    color: white;
+    font-size: 0.75rem;
 }

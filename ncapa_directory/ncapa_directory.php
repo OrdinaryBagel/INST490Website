@@ -13,7 +13,7 @@ function ncapa_hello() {
 
 add_shortcode('ncapa_test', 'ncapa_hello');
 function ncapa_is_map_page() {
-    if (isset($_GET['ncapa_zip'])) {
+    if (isset($_GET['ncapa_zip'])|| isset($_GET['ncapa_committee'])) {
     return false;
     }
     if (is_admin()) {
@@ -35,6 +35,9 @@ function ncapa_is_states_page() {
 }
 function ncapa_is_zip_page() {
     return !is_admin() && isset($_GET['ncapa_zip']);
+}
+function ncapa_is_committee_page() {
+    return !is_admin() && isset($_GET['ncapa_committee']);
 }
 /**
  * Database connection for ncapa
@@ -118,6 +121,17 @@ add_action('rest_api_init', function() {
 register_rest_route('ncapa/v1', '/states/(?P<state_code>[A-Za-z]{2})/committees', [
     'methods'             => 'GET',
     'callback'            => 'ncapa_get_state_committees',
+    'permission_callback' => '__return_true',
+]);
+register_rest_route('ncapa/v1', '/committees', [
+    'methods'             => 'GET',
+    'callback'            => 'ncapa_get_committee_list',
+    'permission_callback' => '__return_true',
+]);
+
+register_rest_route('ncapa/v1', '/committees/(?P<code>[A-Za-z0-9_-]+)/members', [
+    'methods'             => 'GET',
+    'callback'            => 'ncapa_get_committee_members',
     'permission_callback' => '__return_true',
 ]);
 });
@@ -407,6 +421,57 @@ function ncapa_get_state(WP_REST_Request $request) {
     ], 200);
 }
 
+function ncapa_get_committee_list(WP_REST_Request $request) {
+    $db = new wpdb(NCAPA_DB_USER, NCAPA_DB_PASSWORD, NCAPA_DB_NAME, NCAPA_DB_HOST);
+    if (!$db->ready) {
+        return new WP_Error('db_error', 'Unable to connect to db', ['status' => 500]);
+    }
+
+    $rows = $db->get_results(
+        "SELECT committee_id, committee_code FROM committees ORDER BY committee_code",
+        ARRAY_A
+    );
+    if ($db->last_error) {
+        return new WP_Error('database_error', 'Unable to retrieve committees', ['status' => 500]);
+    }
+
+    return new WP_REST_Response(['committees' => $rows ?: []], 200);
+}
+
+function ncapa_get_committee_members(WP_REST_Request $request) {
+    $code = strtoupper($request['code']);
+
+    $db = new wpdb(NCAPA_DB_USER, NCAPA_DB_PASSWORD, NCAPA_DB_NAME, NCAPA_DB_HOST);
+    if (!$db->ready) {
+        return new WP_Error('db_error', 'Unable to connect to db', ['status' => 500]);
+    }
+
+    $members = $db->get_results(
+        $db->prepare(
+            "SELECT m.member_id, m.first_name, m.last_name, m.party, m.chamber,
+                    m.bioguide_id, m.website, m.phone, s.state_code, m.office, d.district_number
+             FROM committees c
+             JOIN member_committee_assignments a ON a.committee_id = c.committee_id
+             JOIN members m ON m.member_id = a.member_id
+             JOIN states s ON s.state_id = m.state_id
+             LEFT JOIN districts d
+				on d.district_id = m.district_id
+             WHERE UPPER(c.committee_code) = %s
+             ORDER BY s.state_code, m.last_name",
+            $code
+        ),
+        ARRAY_A
+    );
+    if ($db->last_error) {
+        return new WP_Error('database_error', 'Unable to retrieve members', ['status' => 500]);
+    }
+
+    return new WP_REST_Response([
+        'committee' => $code,
+        'members'   => $members ?: [],
+    ], 200);
+}
+
 // everything below is needed to actually load my js html and css throught wordpress 
 add_filter('template_include', function($template) {
     if (!is_admin() && isset($_GET['ncapa_state'])) {
@@ -419,12 +484,24 @@ add_filter('template_include', function($template) {
     if (ncapa_is_zip_page()) {
         return plugin_dir_path(__FILE__) . 'templates/ZipPage.php';
     }
+    if (ncapa_is_committee_page()) {
+    return plugin_dir_path(__FILE__) . 'templates/CommitteePage.php';
+}
 
     return $template;
 });
 
 // load css and js script so wordpress can use them 
 add_action('wp_enqueue_scripts', function() {
+    if (ncapa_is_map_page() || ncapa_is_zip_page() || ncapa_is_committee_page()) {
+        wp_enqueue_script(
+            'ncapa-committee-names',
+            plugin_dir_url(__FILE__) . 'js/committee-names.js',
+            [],
+            filemtime(plugin_dir_path(__FILE__) . 'js/committee-names.js'),
+            true
+        );
+    }
     if (ncapa_is_map_page()) {
         wp_enqueue_style(
             'ncapa-map-css',
@@ -436,7 +513,7 @@ add_action('wp_enqueue_scripts', function() {
         wp_enqueue_script(
             'ncapa-map-js',
             plugin_dir_url(__FILE__) . 'js/Page1.js',
-            [],
+            ['ncapa-committee-names'],
             '1.0',
             true
         );
@@ -473,7 +550,7 @@ add_action('wp_enqueue_scripts', function() {
     wp_enqueue_script(
             'ncapa-zip-js',
             plugin_dir_url(__FILE__) . 'js/ZipCode.js',
-            [],
+            ['ncapa-committee-names'],
             filemtime(plugin_dir_path(__FILE__) . 'js/ZipCode.js'),
             true
         );
@@ -481,6 +558,20 @@ add_action('wp_enqueue_scripts', function() {
             'restUrl' => esc_url_raw(rest_url('ncapa/v1/')),
         ]);
     }
+    if (ncapa_is_committee_page()) {
+    wp_enqueue_style(
+            'ncapa-zip-css',
+            plugin_dir_url(__FILE__) . 'assets/css/ZipPage.css',
+            [],
+            '1.0'
+        );
+    wp_enqueue_script('ncapa-committee-js',
+        plugin_dir_url(__FILE__) . 'js/CommitteePage.js', ['ncapa-committee-names'],
+        filemtime(plugin_dir_path(__FILE__) . 'js/CommitteePage.js'), true);
+    wp_localize_script('ncapa-committee-js', 'NCAPA', [
+        'restUrl' => esc_url_raw(rest_url('ncapa/v1/')),
+    ]);
+}
 
     if (!is_admin() && isset($_GET['ncapa_states'])) {
             wp_enqueue_script(

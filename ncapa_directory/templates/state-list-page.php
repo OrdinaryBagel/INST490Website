@@ -15,18 +15,29 @@
    <div class="site-banner"></div>
 <h1 id = "title">Congressional Data Directory</h1>
 <div class="yellow-divider"></div>
-   <div class = "zipdiv">
+   <div class="search-row">
+   <div class="zipdiv">
       <h2>Enter Your ZIP Code To Find Your House Representative</h2>
       <form action="<?php echo esc_url(home_url('/')); ?>" method="get">
-    <input type="text" name="ncapa_zip" maxlength="5"
-           inputmode="numeric" pattern="\d{5}" required>
-    <button type="submit">Find</button>
+         <input type="text" name="ncapa_zip" maxlength="5" inputmode="numeric" pattern="\d{5}" required aria-label="ZIP code">
+         <button type="submit">Find</button>
+      </form>
+   </div>
+   <div class="zipdiv">
+      <h2>Find Congress Member by Committee</h2>
+      <form action="<?php echo esc_url(home_url('/')); ?>" method="get">
+         <input type="text" name="ncapa_committee" list="committeeOptions" autocomplete="off" placeholder="Committee code" required aria-label="Committee code">
+         <datalist id="committeeOptions"></datalist>
+         <button type="submit">Find</button>
+      </form>
+   </div>
+</div>
 </form>
    </div>
    <div class = 'top'>
       <div class = "splitPage" id = "splitPage">
          <div class = "half left">
-            <H2>Find Your Congressmen</H2>
+            <H2>Find Your Congress Members</H2>
             <small>Click on a State to see the Senators, House Representatives, and Population</small>
             <div id="map-container">
     <svg
