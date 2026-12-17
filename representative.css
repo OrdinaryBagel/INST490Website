@@ -1,0 +1,525 @@
+
+/* ==================================================
+   NCAPA REPRESENTATIVE PROFILE PAGE
+   Main stylesheet
+   Purpose: Controls the appearance and layout
+   of the representative profile webpage.
+   ================================================== */
+
+
+/* ==================================================
+   1. NCAPA BRAND COLORS
+   Defines reusable colors for the entire website.
+   This makes it easier to update the branding later.
+   ================================================== */
+
+:root {
+    --ncapa-blue: #205B7C;
+    --ncapa-red: #F43F4F;
+    --page-background: #F4F7F9;
+    --white: #FFFFFF;
+    --light-gray: #D9E2E8;
+    --text-gray: #596B7D;
+}
+
+
+/* ==================================================
+   2. GENERAL PAGE STYLING
+   Sets the default formatting for the entire webpage.
+   ================================================== */
+
+/* Applies border-box sizing and removes default spacing */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Controls the overall font, background, and text color */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--page-background);
+    color: var(--ncapa-blue);
+}
+
+
+/* ==================================================
+   3. NAVIGATION HEADER
+   Styles the top section of the website containing
+   the NCAPA logo and ZIP code search.
+   ================================================== */
+
+/* Creates the blue navigation header */
+.navbar {
+    background-color: var(--ncapa-blue);
+    color: var(--white);
+    padding: 15px 30px;
+}
+
+/* Centers the header content and positions
+   the logo and search bar on opposite sides */
+.navbar-container {
+    max-width: 960px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* ==================================================
+   4. NCAPA LOGO
+   Controls the size and positioning of the logo
+   displayed in the navigation header.
+   ================================================== */
+
+/* Aligns the logo and directory subtitle */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Sets the logo dimensions and image appearance */
+.ncapa-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* Styles the directory subtitle next to the logo */
+.logo p {
+    font-size: 12px;
+    color: var(--white);
+}
+
+
+/* ==================================================
+   5. ZIP CODE SEARCH
+   Styles the ZIP code search button and its hover
+   effect when a user moves their cursor over it.
+   ================================================== */
+
+/* Positions the search input and button together */
+.search-container {
+    display: flex;
+    gap: 8px;
+}
+
+/* Styles the ZIP code input field */
+.search-container input {
+    padding: 11px;
+    border: none;
+    border-radius: 6px;
+    width: 165px;
+}
+
+/* Styles the search button using NCAPA red */
+.search-container button {
+    background-color: var(--ncapa-red);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Darkens the button when the cursor hovers over it */
+.search-container button:hover {
+    background-color: #D92F40;
+}
+
+
+/* ==================================================
+   6. MAIN PAGE CONTAINER
+   Controls the width, positioning, and spacing
+   of the main representative profile content.
+   ================================================== */
+
+/* Centers the main content and limits its width */
+.page-container {
+    max-width: 940px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* Styles the link that takes users back to
+   the representative search/results page */
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: var(--ncapa-blue);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+
+/* ==================================================
+   7. REPRESENTATIVE PROFILE CARD
+   Styles the section displaying the representative's
+   photo, name, political position, and party.
+   ================================================== */
+
+/* Creates the white profile card */
+.profile-card {
+    background-color: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 11px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+/* Creates the placeholder area for the
+   representative's official photograph */
+.profile-photo {
+    width: 104px;
+    height: 122px;
+    background-color: #E1EBF0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ncapa-blue);
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+#profile-status {
+    margin-bottom: 12px;
+    color: var(--text-gray);
+    font-size: 14px;
+}
+
+/* Styles the representative's name */
+.profile-info h2 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+/* Styles the representative's position and party */
+.profile-info p {
+    margin-bottom: 7px;
+    color: var(--text-gray);
+}
+
+
+/* ==================================================
+   8. SECTION LABELS
+   Styles the smaller uppercase labels used to
+   identify sections throughout the webpage.
+   Example: COMMUNITY SNAPSHOT.
+   ================================================== */
+
+.eyebrow {
+    color: var(--ncapa-blue);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* ==================================================
+   9. MAIN CONTENT GRID
+   Organizes the webpage into two columns:
+   Left: Demographics and district map.
+   Right: Contact information and area represented.
+   ================================================== */
+
+/* Creates the two-column layout */
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+/* Arranges the cards vertically within each column */
+.left-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* ==================================================
+   10. GENERAL INFORMATION CARDS
+   Establishes the shared appearance of the
+   demographics, contact, area, and map cards.
+   ================================================== */
+
+/* Gives each card a white background and border */
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 11px;
+    padding: 20px;
+}
+
+/* Styles the headings inside each card */
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 18px;
+    color: var(--ncapa-blue);
+}
+
+
+/* ==================================================
+   11. AAPI DEMOGRAPHIC STATISTICS
+   Styles the population statistics, percentage,
+   and horizontal bar representing the AAPI share
+   of the congressional district population.
+   ================================================== */
+
+/* Adds a blue accent border to the demographics card */
+.demographics-card {
+    border-top: 4px solid var(--ncapa-blue);
+}
+
+/* Adjusts spacing around the demographics heading */
+.demographics-card h3 {
+    margin: 5px 0 12px;
+}
+
+/* Highlights the total AAPI population number */
+.population-number {
+    font-size: 43px;
+    font-weight: bold;
+    color: var(--ncapa-blue);
+    margin-bottom: 8px;
+}
+
+/* Styles the descriptive text beneath the population */
+.description {
+    color: var(--text-gray);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* Separates the population percentage from
+   the descriptive text above it */
+.population-bar-section {
+    border-top: 1px solid var(--light-gray);
+    padding: 14px 0;
+}
+
+/* Positions the percentage label and value
+   on opposite sides of the demographic section */
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+/* Creates the background track of the population bar */
+.progress-bar {
+    height: 9px;
+    background-color: #E5ECEF;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* Displays the blue portion of the bar.
+   JavaScript will dynamically change its width
+   based on the district's AAPI population percentage. */
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background-color: var(--ncapa-blue);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* Separates the additional demographic statistics
+   into individual rows */
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--light-gray);
+    padding: 13px 0;
+    font-size: 13px;
+}
+
+/* Highlights the demographic data source */
+.data-note {
+    background-color: #EDF2F5;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text-gray);
+    margin-top: 10px;
+}
+
+
+/* ==================================================
+   12. CONTACT INFORMATION
+   Styles the representative's official website,
+   office address, telephone number, and contact link.
+   ================================================== */
+
+/* Separates each contact information item */
+.contact-item {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+/* Removes the bottom border from the final item */
+.contact-item:last-child {
+    border-bottom: none;
+}
+
+/* Styles the small uppercase contact labels */
+.contact-item h4 {
+    font-size: 11px;
+    margin-bottom: 6px;
+    color: var(--ncapa-blue);
+}
+
+/* Styles the contact information itself */
+.contact-item p {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    color: var(--text-gray);
+}
+
+
+/* ==================================================
+   13. AREA REPRESENTED
+   Styles the section containing the congressional
+   district name, counties, and geographic details.
+   ================================================== */
+
+/* Styles the district and county headings */
+.area-card h4 {
+    margin: 12px 0;
+    font-size: 14px;
+    color: var(--ncapa-blue);
+}
+
+/* Styles the geographic descriptions and county names */
+.area-card p,
+.area-card li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-gray);
+}
+
+/* Controls the spacing of the county list */
+.area-card ul {
+    padding-left: 20px;
+    margin: 12px 0;
+}
+
+
+/* ==================================================
+   14. VIEW ALL REPRESENTATIVES BUTTON
+   Styles the button that will allow users to return
+   to the complete representative directory.
+   ================================================== */
+
+/* Creates the red navigation button */
+.representatives-button {
+    background-color: var(--ncapa-red);
+    color: var(--white);
+    padding: 11px 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Changes the button color when hovered over */
+.representatives-button:hover {
+    background-color: #D92F40;
+}
+
+
+/* ==================================================
+   15. CONGRESSIONAL DISTRICT MAP
+   Creates the placeholder area where the
+   representative's district map will eventually appear.
+   ================================================== */
+
+#district-map {
+    height: 230px;
+    background-color: #EAF0F3;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-gray);
+    padding: 15px;
+}
+
+
+/* ==================================================
+   16. MOBILE RESPONSIVENESS
+   Adjusts the webpage for smaller screens such as
+   phones and tablets so the content remains readable.
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    /* Stacks the header content vertically on mobile */
+    .navbar-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    /* Changes the two-column layout into one column */
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduces the representative's name size */
+    .profile-info h2 {
+        font-size: 23px;
+    }
+
+    /* Reduces the photo placeholder dimensions */
+    .profile-photo {
+        width: 80px;
+        height: 100px;
+    }
+
+    /* Reduces the population number size */
+    .population-number {
+        font-size: 34px;
+    }
+
+}
+
+/* INTERACTIVE CONGRESSIONAL DISTRICT MAP */
+
+#district-map {
+    height: 350px;
+    width: 100%;
+    padding: 0;
+    background-color: #EAF0F3;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
