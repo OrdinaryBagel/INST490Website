@@ -57,7 +57,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             card.appendChild(name);
 
             [
-                `${m.state_code}-${m.district}`,
+                m.chamber ? `${m.party}` : "",
+                `${m.state_code}-${m.district_number}`,
                 m.phone ? `Phone: ${m.phone}` : "",
                 m.office ? `Office: ${m.office}` : ""
             ].filter(Boolean).forEach(text => {
