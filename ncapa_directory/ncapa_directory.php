@@ -6,6 +6,7 @@
  */
 
 defined('ABSPATH') || exit;
+define('NCAPA_URL', plugin_dir_url(__FILE__));
 
 function ncapa_hello() {
     return '<h2>NCAPA Directory Plug in working!</h2>';
@@ -13,8 +14,8 @@ function ncapa_hello() {
 
 add_shortcode('ncapa_test', 'ncapa_hello');
 function ncapa_is_map_page() {
-    if (isset($_GET['ncapa_zip'])|| isset($_GET['ncapa_committee'])) {
-    return false;
+    if (isset($_GET['ncapa_zip']) || isset($_GET['ncapa_committee']) || isset($_GET['ncapa_member'])) {
+        return false;
     }
     if (is_admin()) {
         return false;
@@ -38,6 +39,9 @@ function ncapa_is_zip_page() {
 }
 function ncapa_is_committee_page() {
     return !is_admin() && isset($_GET['ncapa_committee']);
+}
+function ncapa_is_profile_page() {
+    return !is_admin() && isset($_GET['ncapa_member']);
 }
 /**
  * Database connection for ncapa
@@ -117,6 +121,11 @@ add_action('rest_api_init', function() {
     'callback'            => 'ncapa_get_member_committees',
     'permission_callback' => '__return_true',
 ]);
+register_rest_route('ncapa/v1', '/members/(?P<member_id>\d+)/profile', [
+    'methods'             => 'GET',
+    'callback'            => 'ncapa_get_member_profile',
+    'permission_callback' => '__return_true',
+]);
 
 register_rest_route('ncapa/v1', '/states/(?P<state_code>[A-Za-z]{2})/committees', [
     'methods'             => 'GET',
@@ -185,15 +194,13 @@ function ncapa_get_zip(WP_REST_Request $request){
     }
     $members = $db->get_results(
         $db->prepare(
-            "SELECT z.zip, m.first_name, m.last_name, m.bioguide_id, m.website, m.phone, m.office, s.state_code, z.district, m.member_id
+            "SELECT z.zip, m.first_name, m.last_name, m.bioguide_id, m.party, m.chamber,
+            m.website, m.phone, m.office, s.state_code, d.district_number, m.member_id
             FROM members m
-            LEFT JOIN states s
-                ON m.state_id = s.state_id
-			LEFT JOIN zipcodes z
-				on s.state_code = z.state
-			LEFT JOIN districts d
-				on d.district_id = m.district_id
-			WHERE z.zip = %s and z.district = d.district_number",
+            LEFT JOIN states s ON m.state_id = s.state_id
+            LEFT JOIN zipcodes z ON s.state_code = z.state
+            LEFT JOIN districts d ON d.district_id = m.district_id
+            WHERE z.zip = %s AND z.district = d.district_number",
             $zipcode
         ),
         ARRAY_A
@@ -471,6 +478,68 @@ function ncapa_get_committee_members(WP_REST_Request $request) {
         'members'   => $members ?: [],
     ], 200);
 }
+function ncapa_get_member_profile(WP_REST_Request $request) {
+    $member_id = (int) $request['member_id'];
+    $db = new wpdb(NCAPA_DB_USER, NCAPA_DB_PASSWORD, NCAPA_DB_NAME, NCAPA_DB_HOST);
+    if (!$db->ready) {
+        return new WP_Error('db_error', 'Unable to connect to db', ['status' => 500]);
+    }
+
+    $m = $db->get_row(
+        $db->prepare(
+            "SELECT m.member_id, m.first_name, m.last_name, m.bioguide_id, m.party, m.chamber,
+                    m.website, m.phone, m.office, m.district_id,
+                    s.state_code, d.district_number
+             FROM members m
+             JOIN states s ON s.state_id = m.state_id
+             LEFT JOIN districts d ON d.district_id = m.district_id
+             WHERE m.member_id = %d",
+            $member_id
+        ),
+        ARRAY_A
+    );
+    if ($db->last_error) {
+        return new WP_Error('database_error', 'Unable to retrieve member', ['status' => 500]);
+    }
+    if (!$m) {
+        return new WP_Error('member_not_found', 'Member not found', ['status' => 404]);
+    }
+
+    // PLACEHOLDER: replace with your real district demographics table/columns.
+    // Until then the page shows "Unavailable" for the population stats.
+    $demographics = null;
+    if ($m['district_id'] && $m['district_number'] !== null) {
+        $demographics = $db->get_results(
+            $db->prepare(
+                "SELECT demographic_group, population_count, population_percentage
+                 FROM district_demographics
+                 WHERE state_code = %s
+                   AND district_number = %d
+                   AND census_year = 2015",
+                $m['state_code'],
+                $m['district_number']
+            ),
+            ARRAY_A
+        );
+        if ($db->last_error) { $demographics = null; }
+    }
+
+    return new WP_REST_Response([
+        'member' => [
+            'name'            => trim($m['first_name'] . ' ' . $m['last_name']),
+            'party'           => $m['party'],
+            'chamber'         => $m['chamber'],
+            'state_code'      => $m['state_code'],
+            'district_number' => $m['district_number'],
+            'address'         => $m['office'],
+            'phone'           => $m['phone'],
+            'website'         => $m['website'],
+            'contact'         => null,
+            'photo_url'       => 'https://unitedstates.github.io/images/congress/225x275/' . $m['bioguide_id'] . '.jpg',
+        ],
+        'demographics' => $demographics ?: null,
+    ], 200);
+}
 
 // everything below is needed to actually load my js html and css throught wordpress 
 add_filter('template_include', function($template) {
@@ -486,6 +555,9 @@ add_filter('template_include', function($template) {
     }
     if (ncapa_is_committee_page()) {
     return plugin_dir_path(__FILE__) . 'templates/CommitteePage.php';
+}
+if (ncapa_is_profile_page()) {
+    return plugin_dir_path(__FILE__) . 'templates/representative.php';
 }
 
     return $template;
@@ -569,6 +641,26 @@ add_action('wp_enqueue_scripts', function() {
         plugin_dir_url(__FILE__) . 'js/CommitteePage.js', ['ncapa-committee-names'],
         filemtime(plugin_dir_path(__FILE__) . 'js/CommitteePage.js'), true);
     wp_localize_script('ncapa-committee-js', 'NCAPA', [
+        'restUrl' => esc_url_raw(rest_url('ncapa/v1/')),
+    ]);
+}
+if (ncapa_is_profile_page()) {
+    wp_enqueue_style('leaflet-css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', [], '1.9.4');
+    wp_enqueue_style(
+        'ncapa-profile-css',
+        plugin_dir_url(__FILE__) . 'assets/css/representative.css',
+        ['leaflet-css'],
+        filemtime(plugin_dir_path(__FILE__) . 'assets/css/representative.css')
+    );
+    wp_enqueue_script('leaflet-js', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', [], '1.9.4', true);
+    wp_enqueue_script(
+        'ncapa-profile-js',
+        plugin_dir_url(__FILE__) . 'js/representative.js',
+        ['leaflet-js'],
+        filemtime(plugin_dir_path(__FILE__) . 'js/representative.js'),
+        true
+    );
+    wp_localize_script('ncapa-profile-js', 'NCAPA', [
         'restUrl' => esc_url_raw(rest_url('ncapa/v1/')),
     ]);
 }

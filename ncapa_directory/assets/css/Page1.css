@@ -345,3 +345,12 @@ path.state:hover {
     width: auto;
     margin: 0;
 }
+
+.member-card h3 a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.member-card h3 a:hover {
+    text-decoration: underline;
+}

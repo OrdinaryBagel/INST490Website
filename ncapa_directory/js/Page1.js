@@ -90,7 +90,7 @@ function renderHouseMembers(allMembers, list = document.getElementById("memberLi
         card.appendChild(img);
 
         const name = document.createElement("h3");
-        name.textContent = `${m.first_name} ${m.last_name}`;
+        name.appendChild(profileLink(m));
         card.appendChild(name);
 
         const details = [
@@ -146,7 +146,7 @@ function renderSenateMembers(allMembers, list = document.getElementById("memberL
         card.appendChild(img);
 
         const name = document.createElement("h3");
-        name.textContent = `${m.first_name} ${m.last_name}`;
+        name.appendChild(profileLink(m));
         card.appendChild(name);
 
         const details = [
@@ -313,4 +313,11 @@ function partyClass(party) {
     if (p.startsWith("republican") || p === "r") return "party-rep";
     if (p.startsWith("democrat") || p === "d") return "party-dem";
     return "party-other";   // independent, missing, anything else
+}
+
+function profileLink(m) {
+    const a = document.createElement("a");
+    a.href = `${location.pathname}?ncapa_member=${encodeURIComponent(m.member_id)}`;
+    a.textContent = `${m.first_name} ${m.last_name}`;
+    return a;
 }

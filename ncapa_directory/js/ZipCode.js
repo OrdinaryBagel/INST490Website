@@ -49,9 +49,12 @@ document.addEventListener("DOMContentLoaded", async () => {
             }, { once: true });
             card.appendChild(img);
 
+            //const name = document.createElement("h3");
+            //name.textContent = `${m.first_name} ${m.last_name}`;
+            //info.appendChild(name);
             const name = document.createElement("h3");
-            name.textContent = `${m.first_name} ${m.last_name}`;
-            info.appendChild(name);
+            name.appendChild(profileLink(m));
+            card.appendChild(name);
 
             [
                 `${m.state_code}-${m.district}`,
@@ -123,4 +126,11 @@ function partyClass(party) {
     if (p.startsWith("republican") || p === "r") return "party-rep";
     if (p.startsWith("democrat") || p === "d") return "party-dem";
     return "party-other";   // independent, missing, anything else
+}
+
+function profileLink(m) {
+    const a = document.createElement("a");
+    a.href = `${location.pathname}?ncapa_member=${encodeURIComponent(m.member_id)}`;
+    a.textContent = `${m.first_name} ${m.last_name}`;
+    return a;
 }
